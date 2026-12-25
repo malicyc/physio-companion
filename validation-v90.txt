@@ -1,0 +1,10 @@
+Physio Companion V90 validation
+
+PASS: JavaScript syntax (app.js)
+PASS: JavaScript syntax (data.js)
+PASS: Static clinical data validation (70 modules; 262 phases; 211 crosswalks; 31 anatomy profiles; 60 exercise groups; 298 exercise entries; 242 detail cards; 227 sources; safety/measurement records)
+PASS: Existing clinical report checks (9/9)
+PASS: Patient archive/search/integration checks (13/13)
+PASS: Source audit scripts executed
+PASS: Clinical data carried forward unchanged from V89
+NOT TESTED: Real iPhone Safari, physical touch interaction, VoiceOver.

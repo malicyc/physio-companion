@@ -1,0 +1,123 @@
+Physio Companion — Kaynak kayıt kalitesi ve izlenebilirlik denetimi (v85)
+catalogRecords: 227
+recordsWithAnnotation: 227
+annotationsAtLeast80Chars: 197
+httpsLinks: 227
+distinctDomains: 54
+evidenceTypeLabels: 84
+orthopedicModuleReferences: 205
+errors: 0
+editorialReviewFlags: 0
+
+Kanıt/kaynak türü dağılımı:
+- Klinik uygulama kılavuzu: 46
+- Bilimsel / klinik kaynak: 24
+- Sistematik derleme: 17
+- Konsensüs / uzlaşı: 14
+- Derleme: 11
+- Klinik kaynak / protokol: 8
+- Sistematik / kapsam derlemesi: 6
+- Sistematik derleme ve meta-analiz: 6
+- Klinik derleme: 5
+- Sistematik derleme / meta-analiz: 4
+- Randomize kontrollü çalışma: 3
+- Anatomik başvuru kaynağı: 3
+- Konsensüs / Delphi: 2
+- Kurumsal rehabilitasyon protokolü: 2
+- Klinik referans: 2
+- Kapsam derlemesi: 2
+- Anlatı derlemesi: 2
+- Klinik kılavuz: 2
+- Hasta bilgilendirme / klinik kaynak: 2
+- Anatomik klinik başvuru: 2
+- Klinik uygulama kılavuzu; bazı RTS eşikleri uzman önerisi: 1
+- Uluslararası uzman konsensüsü; önerilerin çoğu Grade C/D: 1
+- Uluslararası uzman konsensüsü; Level V: 1
+- Uluslararası uzman uzlaşısı (modified Delphi): 1
+- Multidisipliner klinik kılavuz; bazı öneriler düşük GRADE: 1
+- Birincil araştırma: 1
+- Uluslararası konsensüs; öneri dereceleri ilgili soruya göre C/D: 1
+- Güncel kanıt derlemesi: 1
+- Uluslararası formal konsensüs; çoğu rehabilitasyon önerisi Grade D: 1
+- Güncel klinik derleme: 1
+- Klinik derleme ve yazar yaklaşımı: 1
+- Uluslararası konsensüs; sınırlı kanıt: 1
+- Anlatısal derleme: 1
+- Derleme / protokol önerisi: 1
+- Literatür derlemesi: 1
+- Kritik derleme: 1
+- Gözlemsel protokol incelemesi: 1
+- Klinik yorum: 1
+- Klinik protokol derlemesi: 1
+- Cerrahi referans / uzman protokolü: 1
+- Klinik uygulama önerisi / GRADE: 1
+- Klinik bakım standardı: 1
+- Uzlaşı / klinik görüş: 1
+- Uzman konsensüsü (GRADE derecelendirmeli öneriler): 1
+- Uluslararası konsensüs; Grade C/D öneriler: 1
+- RCT sistematik derlemesi ve meta-analizi; Level 1a: 1
+- Cerrahi teknik referansı: 1
+- Kurumsal cerrah protokolü; evrensel standart değil: 1
+- Klinik referans; cerrahi tekniğe göre doğrulanmalı: 1
+- Uluslararası formal konsensüs; Grade A–D öneriler: 1
+- Ulusal klinik kılavuz: 1
+- Uluslararası öneri; sistematik derleme temelli: 1
+- Uluslararası uzman konsensüsü: 1
+- Anatomi / görüntüleme derlemesi: 1
+- Anatomik derleme: 1
+- Sistematik derleme ve meta-regresyon: 1
+- Randomize kontrollü çalışmaların sistematik derlemesi: 1
+- Klinik perspektif / yorum: 1
+- Anatomik / biyomekanik derleme: 1
+- Klinik uygulama kılavuzu (APTA CPG 2026): 1
+- Cerrahi teknik ve rehabilitasyon referansı; kırığa özgü: 1
+- Pilot uygulanabilirlik RCT: 1
+- Kapsamlı klinik derleme: 1
+- Sistematik derleme ve klinik kılavuz güncellemesi: 1
+- Güncel literatür derlemesi: 1
+- RCT sistematik derleme ve meta-analiz: 1
+- Ulusal klinik yol / yönlendirme rehberi: 1
+- Uzman uzlaşısı (Modified Delphi; prospektif doğrulama gerekli): 1
+- Uluslararası konsensüs: 1
+- Şemsiye derleme / pozisyon bildirisi: 1
+- Klinik anatomi derlemesi: 1
+- Klinik değerlendirme derlemesi: 1
+- Pozisyon bildirisi: 1
+- Klinik uygulama kılavuzu — gerekçe belgesi: 1
+- Klinik eğitim derlemesi: 1
+- Klinik bilgilendirme: 1
+- Kanıta dayalı klinik uygulama kılavuzu: 1
+- Perspektif / klinik çağrı: 1
+- Konsensüs bildirisi: 1
+- Kanıta dayalı klinik derleme: 1
+- Klinik rehber: 1
+- Ölçüm aracı uygulama rehberi: 1
+- Ölçüm aracı veritabanı: 1
+- Uzlaşı bildirisi: 1
+
+Alan adı dağılımı (en sık 20):
+- pmc.ncbi.nlm.nih.gov: 62
+- pubmed.ncbi.nlm.nih.gov: 52
+- ncbi.nlm.nih.gov: 10
+- aaos.org: 7
+- sciencedirect.com: 7
+- surgeryreference.aofoundation.org: 7
+- richtlijnendatabase.nl: 5
+- nice.org.uk: 5
+- academic.oup.com: 5
+- jospt.org: 4
+- journals.sagepub.com: 4
+- bjsm.bmj.com: 3
+- orthopt.org: 3
+- esskajournals.onlinelibrary.wiley.com: 3
+- mdpi.com: 3
+- doi.org: 2
+- dir.ca.gov: 2
+- asht.org: 2
+- ijspt.scholasticahq.com: 2
+- massgeneral.org: 2
+
+Kontrol bulguları:
+- Bulgu yok.
+
+Sınırlar: Bu betik kayıt şemasını, not uzunluğunu, URL biçimini, başlık tekrarlarını ve modül-katalog referans eşleşmesini denetler. URL erişilebilirliğini, yayının varlığını/güncelliğini, kaynak-iddia uygunluğunu veya klinik önerinin doğruluğunu doğrulamaz. REVIEW kayıtları otomatik hata değildir; insan editoryal incelemesi içindir.

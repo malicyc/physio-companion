@@ -1,0 +1,10 @@
+PASS: Patient report action is rendered
+PASS: Report opens only from explicit user action
+PASS: Report content is HTML-escaped
+PASS: Report includes goals and baseline/current/target values
+PASS: Report includes session intervention, response and next plan
+PASS: Print layout includes A4 page rules
+PASS: Report contains privacy and clinical-use note
+PASS: Popup failure is handled
+PASS: Existing patient backup remains available
+V88 report feature checks: 9/9 passed

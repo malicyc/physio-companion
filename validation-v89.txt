@@ -1,0 +1,10 @@
+Physio Companion V89 validation
+
+PASS: Mobile breakpoint rules present (700px and 380px).
+PASS: iOS safe-area insets included.
+PASS: Mobile form controls use 16px text sizing.
+PASS: Touch targets set to at least 44px for primary controls.
+PASS: Mobile dialog uses full-height viewport and safe-area padding.
+PASS: Existing application scripts and clinical data retained.
+PASS: Existing data.js unchanged from V88.
+NOT TESTED: Real iPhone Safari rendering, physical touch interaction, VoiceOver.

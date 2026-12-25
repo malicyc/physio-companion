@@ -1,0 +1,22 @@
+Physio Companion V87 — Validation
+PASS: app.js JavaScript syntax (node --check)
+PASS: validate-data.js static clinical data checks
+Feature presence checks:
+- Session edit control: present
+- Session delete control with confirmation: present
+- Edit mode updates original session index: present
+- Cancel edit resets form: present
+- Existing session list sorted by date while preserving original index: present
+Clinical data preserved from V86:
+- orthopedicModules: 70
+- rehabPhases: 262
+- clinicalCrosswalks: 211
+- anatomyProfiles: 31
+- exerciseGroups: 60
+- exerciseEntries: 298
+- exerciseDetailCards: 242
+- sourceRecords: 227
+- medicationSafetyRecords: 6
+- modalitySafetyRecords: 5
+- measurementTools: 6
+Limit: No real iOS Safari / VoiceOver interaction test was performed.

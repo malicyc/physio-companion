@@ -1,0 +1,12 @@
+PASS: Tüm statik veri kontrolleri başarılı.
+orthopedicModules: 70
+rehabPhases: 262
+clinicalCrosswalks: 211
+anatomyProfiles: 31
+exerciseGroups: 60
+exerciseEntries: 298
+exerciseDetailCards: 242
+sourceRecords: 227
+medicationSafetyRecords: 6
+modalitySafetyRecords: 5
+measurementTools: 6
