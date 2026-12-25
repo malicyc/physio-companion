@@ -115,7 +115,7 @@ function exerciseDetail(g,x){
   ].filter(Boolean);
   show(x[0],g.name,x[2],parts);
 }
-let exerciseArea = "Tümü";
+let exerciseArea = null;
 function exerciseAreaOf(g){
   const n=String(g.name||"").toLocaleLowerCase("tr");
   if(n.includes("omuz")||n.includes("rotator cuff")||n.includes("pectoralis")||n.includes("biceps tenodezi")||n.includes("ac rekonstrüksiyonu")||n.includes("remplissage")) return "Omuz";
@@ -133,8 +133,17 @@ function renderE(){
   const q=$("#esearch").value.toLocaleLowerCase("tr");
   const groups=PC.exerciseGroups.map((g,i)=>({g,i,area:exerciseAreaOf(g)}));
   const areas=[...new Set(groups.map(x=>x.area))].sort((a,b)=>areaOrder.indexOf(a)-areaOrder.indexOf(b));
-  renderAreaButtons($("#efilters"),areas,exerciseArea,area=>{exerciseArea=area;renderE()});
-  $("#elist").innerHTML=groups.filter(({g,area})=>(exerciseArea==="Tümü"||area===exerciseArea)&&g.items.some(x=>x.join(" ").toLocaleLowerCase("tr").includes(q))).map(({g,i,area})=>{
+  const areaCounts=areas.map(area=>({area,count:groups.filter(x=>x.area===area).reduce((n,x)=>n+x.g.items.length,0),groupCount:groups.filter(x=>x.area===area).length}));
+  if(exerciseArea===null){
+    $("#efilters").innerHTML="";
+    $("#elist").innerHTML=`<div class="exercise-category-grid">${areaCounts.map(({area,count,groupCount})=>`<button type="button" class="exercise-category" data-exercise-area="${esc(area)}"><span class="exercise-category-kicker">EGZERSİZ KATEGORİSİ</span><strong>${esc(area)}</strong><span>${groupCount} grup · ${count} egzersiz</span><span class="exercise-category-arrow">Kategoriyi aç ↗</span></button>`).join("")}<button type="button" class="exercise-category exercise-category-all" data-exercise-area="Tümü"><span class="exercise-category-kicker">TÜM İÇERİK</span><strong>Tüm egzersizler</strong><span>${groups.length} grup · ${groups.reduce((n,x)=>n+x.g.items.length,0)} egzersiz</span><span class="exercise-category-arrow">Hepsini gör ↗</span></button></div>`;
+    $("#elist").querySelectorAll("[data-exercise-area]").forEach(b=>b.onclick=()=>{exerciseArea=b.dataset.exerciseArea;renderE()});
+    return;
+  }
+  $("#efilters").innerHTML=`<button type="button" class="chip exercise-back">← Kategoriler</button><span class="exercise-current-category">${esc(exerciseArea)}</span>`;
+  $("#efilters .exercise-back").onclick=()=>{exerciseArea=null;renderE()};
+  const filtered=groups.filter(({g,area})=>(exerciseArea==="Tümü"||area===exerciseArea)&&g.items.some(x=>x.join(" ").toLocaleLowerCase("tr").includes(q)));
+  $("#elist").innerHTML=filtered.map(({g,i,area})=>{
     const items=g.items.map((x,xi)=>({x,xi})).filter(({x})=>x.join(" ").toLocaleLowerCase("tr").includes(q));
     return `<section class="exercisegroup"><div class="meta">${esc(area)}</div><h3>${esc(g.name)}</h3><div class="exgrid">${items.map(({x,xi})=>`<article class="ex"><b>${esc(x[0])}</b><p><b>Hedef:</b> ${esc(x[1])}</p><p>${esc(x[2])}</p><button type="button" class="exercise-detail" data-group="${i}" data-ex="${xi}">Hareket detayını aç ↗</button></article>`).join("")}</div></section>`;
   }).join("")||emptyState;
