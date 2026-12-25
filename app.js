@@ -37,11 +37,54 @@ function sourceLinks(refs){
   }).join("")}</ul>`;
 }
 function conditionDetail(c){const phases=c.phases.map(p=>`<div class="phase"><small>${esc(p[1])}</small><h4>${esc(p[0])}</h4><p><b>Faz hedefi:</b> ${rich(p[2])}</p><b>Uygulama başlıkları</b>${ul(p[3])}<b>Faz geçiş kriterleri</b>${ul(p[4])}</div>`).join("");const crosswalk=(c.assessmentPlan||[]).map(x=>`<div class="phase"><h4>${esc(x.finding)}</h4><p><b>Klinik karar:</b> ${esc(x.decision)}</p><p><b>Yeniden ölç:</b> ${esc(x.recheck)}</p><p><b>Sınır:</b> ${esc(x.guardrail)}</p></div>`).join("");show(c.title,`${c.region} / ${c.care} / ${c.level}`,c.summary,[sec("Başlangıç klinik değerlendirmesi",ul(c.assessment)),...(crosswalk?[sec("Bulgudan tedavi planına klinik eşleştirme",crosswalk)]:[]),sec("Faz faz rehabilitasyon",phases),sec("Dikkat edilmesi gerekenler",ul(c.cautions)),sec("Önerilen ölçüm araçları",ul(c.measures)),sec("Bilimsel dayanak",sourceLinks(c.source))])}
-function renderC(){let q=$("#csearch").value.toLocaleLowerCase("tr"), regs=["Tümü",...new Set(PC.conditions.map(c=>c.region))];$("#cfilters").innerHTML=regs.map(r=>`<button class="chip ${(window.reg||"Tümü")===r?"active":""}" data-r="${esc(r)}">${esc(r)}</button>`).join("");$("#clist").innerHTML=PC.conditions.filter(c=>(!window.reg||window.reg==="Tümü"||c.region===window.reg)&&JSON.stringify(c).toLocaleLowerCase("tr").includes(q)).map((c,i)=>`<article class="card" data-id="${esc(c.id)}"><div class="meta">${esc(c.region)} · ${esc(c.care)}</div><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p><div class="tags"><span class="tag">${c.phases.length} faz</span><span class="tag">${esc(c.level)}</span><span class="tag">Kriter temelli</span></div></article>`).join("")||emptyState;$("#cfilters").querySelectorAll("button").forEach(b=>b.onclick=()=>{window.reg=b.dataset.r;renderC()});bindCardActivation($("#clist"),".card",el=>conditionDetail(PC.conditions.find(c=>c.id===el.dataset.id)))}
+let conditionArea = "Tümü";
+let anatomyArea = "Tümü";
+const areaOrder = ["Kalça", "Sırt / Omurga", "Omuz", "Dirsek", "Diz", "Uyluk", "Baldır", "Ayak bileği", "Ayak", "Diğer"];
+function conditionAreaOf(region){
+  const r=String(region||"").toLocaleLowerCase("tr");
+  if(r.includes("kalça")) return "Kalça";
+  if(r.includes("omuz")) return "Omuz";
+  if(r.includes("dirsek")) return "Dirsek";
+  if(r.includes("diz")) return "Diz";
+  if(r.includes("omurga")||r.includes("bel")) return "Sırt / Omurga";
+  if(r.includes("uyluk")) return "Uyluk";
+  if(r.includes("baldır")) return "Baldır";
+  if(r.includes("ayak bileği")) return "Ayak bileği";
+  if(r.includes("ayak")) return "Ayak";
+  return "Diğer";
+}
+function anatomyAreaOf(a){
+  const r=String(a.region||"").toLocaleLowerCase("tr"), n=String(a.name||"").toLocaleLowerCase("tr");
+  if(r.includes("kalça")) return "Kalça";
+  if(r.includes("omuz")) return "Omuz";
+  if(r.includes("dirsek")||r.includes("ön kol")||r.includes("posterior kol")||n.includes("radialis")) return "Dirsek";
+  if(r.includes("diz")) return "Diz";
+  if(r.includes("lumbal pleksus")) return "Sırt / Omurga";
+  if(r.includes("baldır")||n.includes("tibialis")||r.includes("siyatik")) return "Baldır";
+  if(r.includes("ayak bileği")) return "Ayak bileği";
+  if(r.includes("ayak")) return "Ayak";
+  if(r.includes("sakral pleksus")||r.includes("uyluk")) return "Kalça";
+  if(r.includes("brakiyal")) return "Omuz";
+  return "Diğer";
+}
+function renderAreaButtons(root,areas,selected,onSelect){
+  root.innerHTML=["Tümü",...areas].map(area=>`<button type="button" class="chip ${area===selected?"active":""}" data-area="${esc(area)}" aria-pressed="${area===selected?"true":"false"}">${esc(area)}</button>`).join("");
+  root.querySelectorAll("button").forEach(b=>b.onclick=()=>onSelect(b.dataset.area));
+}
+function renderC(){
+  const q=$("#csearch").value.toLocaleLowerCase("tr");
+  const areas=[...new Set(PC.conditions.map(c=>conditionAreaOf(c.region)))].sort((a,b)=>areaOrder.indexOf(a)-areaOrder.indexOf(b));
+  renderAreaButtons($("#cfilters"),areas,conditionArea,area=>{conditionArea=area;renderC()});
+  const filtered=PC.conditions.filter(c=>(conditionArea==="Tümü"||conditionAreaOf(c.region)===conditionArea)&&JSON.stringify(c).toLocaleLowerCase("tr").includes(q));
+  $("#clist").innerHTML=filtered.map(c=>`<article class="card" data-id="${esc(c.id)}"><div class="meta">${esc(c.region)} · ${esc(c.care)}</div><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p><div class="tags"><span class="tag">${c.phases.length} faz</span><span class="tag">${esc(c.level)}</span><span class="tag">Kriter temelli</span></div></article>`).join("")||emptyState;
+  bindCardActivation($("#clist"),".card",el=>conditionDetail(PC.conditions.find(c=>c.id===el.dataset.id)));
+}
 function renderA(){
-  let q=$("#asearch").value.toLocaleLowerCase("tr");
+  const q=$("#asearch").value.toLocaleLowerCase("tr");
+  const areas=[...new Set(PC.anatomy.map(anatomyAreaOf))].sort((a,b)=>areaOrder.indexOf(a)-areaOrder.indexOf(b));
+  renderAreaButtons($("#afilters"),areas,anatomyArea,area=>{anatomyArea=area;renderA()});
   // Preserve original data indices after filtering so each result opens its own anatomy profile.
-  const matches=PC.anatomy.map((a,i)=>({a,i})).filter(({a})=>JSON.stringify(a).toLocaleLowerCase("tr").includes(q));
+  const matches=PC.anatomy.map((a,i)=>({a,i})).filter(({a})=>(anatomyArea==="Tümü"||anatomyAreaOf(a)===anatomyArea)&&JSON.stringify(a).toLocaleLowerCase("tr").includes(q));
   $("#alist").innerHTML=matches.map(({a,i})=>`<article class="card" data-i="${i}"><div class="meta">${esc(a.type)} · ${esc(a.region)}</div><h3>${esc(a.name)}</h3><p>${esc(a.function)}</p></article>`).join("")||emptyState;
   bindCardActivation($("#alist"),".card",el=>{
     const a=PC.anatomy[Number(el.dataset.i)]; if(!a)return;

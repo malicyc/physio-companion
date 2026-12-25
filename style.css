@@ -135,3 +135,16 @@ a:focus-visible,.muscle-popover button:focus-visible,.exercise-detail:focus-visi
 .patient-card.is-archived .meta{color:#776f60}
 .patient-list-toolbar :focus-visible,.patient-archive:focus-visible{outline:3px solid #71927c;outline-offset:2px}
 @media(max-width:700px){.patient-list-toolbar{grid-template-columns:1fr 2fr;gap:7px}.patient-list-toolbar .patient-search-label{grid-column:1}.patient-list-toolbar input{grid-column:2}.patient-list-toolbar select{min-height:46px}.patient-archive{min-height:44px}}
+
+/* Anatomical and condition area filters */
+.area-filter-label{font:700 11px 'DM Sans';color:var(--muted);margin:5px 0 8px}
+.area-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.area-filters .chip{border-radius:999px;padding:8px 13px;font-size:11px;min-height:36px}
+.area-filters .chip[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
+.area-filters .chip:focus-visible{outline:3px solid #71927c;outline-offset:2px}
+@media(max-width:700px){.area-filters{gap:6px}.area-filters .chip{min-height:40px;padding:8px 12px}}
+
+
+/* v92: creator credit in the site footer */
+.site-footer{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;padding:22px 12px 26px;margin-top:18px;border-top:1px solid var(--line);color:var(--muted);font:11px 'DM Sans',sans-serif;line-height:1.5}
+.site-footer .site-credit{color:var(--green);font-weight:600;letter-spacing:.01em}
