@@ -1,0 +1,10 @@
+Physio Companion V93 validation
+- app.js syntax: PASS
+- data.js syntax: PASS
+- exercise region filter container: PASS
+- region category classifier: PASS
+- original group/item indices retained for detail actions: PASS
+- original data.js unchanged: PASS
+- exercise groups: 57
+- exercise items: 298
+- Real iPhone Safari interaction: NOT YET TESTED

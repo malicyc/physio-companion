@@ -115,9 +115,29 @@ function exerciseDetail(g,x){
   ].filter(Boolean);
   show(x[0],g.name,x[2],parts);
 }
+let exerciseArea = "Tümü";
+function exerciseAreaOf(g){
+  const n=String(g.name||"").toLocaleLowerCase("tr");
+  if(n.includes("omuz")||n.includes("rotator cuff")||n.includes("pectoralis")||n.includes("biceps tenodezi")||n.includes("ac rekonstrüksiyonu")||n.includes("remplissage")) return "Omuz";
+  if(n.includes("dirsek")) return "Dirsek";
+  if(n.includes("ayak bileği")||n.includes("sindesmoz")||n.includes("talus")||n.includes("peroneal")||n.includes("tibialis posterior")) return "Ayak bileği";
+  if(n.includes("plantar")||n.startsWith("ayak —")) return "Ayak";
+  if(n.includes("omurga")||n.includes("lomber")||n.includes("bel ağrısı")||n.includes("spondilolizis")) return "Sırt / Omurga";
+  if(n.includes("baldır")||n.includes("calf")) return "Baldır";
+  if(n.includes("hamstring strain")||n.includes("quadriceps strain")||n.includes("adduktor ilişkili kasık")) return "Uyluk";
+  if(n.includes("diz")||n.includes("acl")||n.includes("tka")||n.includes("menisküs")||n.includes("patella")||n.includes("tibial plato")||n.includes("distal femur")) return "Diz";
+  if(n.includes("kalça")||n.includes("hip")||n.includes("gluteal")||n.includes("gtps")||n.includes("asetabulum")||n.includes("faıs")||n.includes("fais")||n.includes("iliopsoas")) return "Kalça";
+  return "Diğer";
+}
 function renderE(){
-  let q=$("#esearch").value.toLocaleLowerCase("tr");
-  $("#elist").innerHTML=PC.exerciseGroups.map(g=>({...g,items:g.items.filter(x=>x.join(" ").toLocaleLowerCase("tr").includes(q))})).filter(g=>g.items.length).map((g,gi)=>`<section class="exercisegroup"><h3>${esc(g.name)}</h3><div class="exgrid">${g.items.map((x,xi)=>`<article class="ex"><b>${esc(x[0])}</b><p><b>Hedef:</b> ${esc(x[1])}</p><p>${esc(x[2])}</p><button type="button" class="exercise-detail" data-group="${PC.exerciseGroups.indexOf(PC.exerciseGroups.find(z=>z.name===g.name))}" data-ex="${PC.exerciseGroups.find(z=>z.name===g.name).items.indexOf(x)}">Hareket detayını aç ↗</button></article>`).join("")}</div></section>`).join("")||"Sonuç bulunamadı.";
+  const q=$("#esearch").value.toLocaleLowerCase("tr");
+  const groups=PC.exerciseGroups.map((g,i)=>({g,i,area:exerciseAreaOf(g)}));
+  const areas=[...new Set(groups.map(x=>x.area))].sort((a,b)=>areaOrder.indexOf(a)-areaOrder.indexOf(b));
+  renderAreaButtons($("#efilters"),areas,exerciseArea,area=>{exerciseArea=area;renderE()});
+  $("#elist").innerHTML=groups.filter(({g,area})=>(exerciseArea==="Tümü"||area===exerciseArea)&&g.items.some(x=>x.join(" ").toLocaleLowerCase("tr").includes(q))).map(({g,i,area})=>{
+    const items=g.items.map((x,xi)=>({x,xi})).filter(({x})=>x.join(" ").toLocaleLowerCase("tr").includes(q));
+    return `<section class="exercisegroup"><div class="meta">${esc(area)}</div><h3>${esc(g.name)}</h3><div class="exgrid">${items.map(({x,xi})=>`<article class="ex"><b>${esc(x[0])}</b><p><b>Hedef:</b> ${esc(x[1])}</p><p>${esc(x[2])}</p><button type="button" class="exercise-detail" data-group="${i}" data-ex="${xi}">Hareket detayını aç ↗</button></article>`).join("")}</div></section>`;
+  }).join("")||emptyState;
   $("#elist").querySelectorAll(".exercise-detail").forEach(b=>b.onclick=()=>{
     const g=PC.exerciseGroups[Number(b.dataset.group)],x=g?.items[Number(b.dataset.ex)];
     if(g&&x)exerciseDetail(g,x);
